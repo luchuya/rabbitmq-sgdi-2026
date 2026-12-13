@@ -1,0 +1,49 @@
+# Clúster de 3 nodos RabbitMQ para la demo 04 (quorum queues + Raft).
+#   docker compose -f docker-compose.cluster.yml up -d
+#   Comprobar:  docker exec rabbit1 rabbitmq-diagnostics cluster_status
+#   Paneles:    http://localhost:15672 (rabbit1), :15673 (rabbit2), :15674 (rabbit3)
+#   Usuario: sgdi / contraseña: sgdi123
+#
+# Importante: NO ejecutes a la vez este fichero y docker-compose.yml (puerto 5672 ocupado).
+x-rabbit: &rabbit
+  image: rabbitmq:4-management
+  environment: &rabbit-env
+    RABBITMQ_DEFAULT_USER: sgdi
+    RABBITMQ_DEFAULT_PASS: sgdi123
+    RABBITMQ_ERLANG_COOKIE: sgdi-cookie-secreta
+  volumes:
+    - ./demostraciones/04_cluster_quorum/cluster.conf:/etc/rabbitmq/conf.d/20-cluster.conf:ro
+  networks: [rabbitnet]
+
+services:
+  rabbit1:
+    <<: *rabbit
+    container_name: rabbit1
+    hostname: rabbit1
+    environment:
+      <<: *rabbit-env
+      RABBITMQ_NODENAME: rabbit@rabbit1
+    ports: ["5672:5672", "15672:15672"]
+
+  rabbit2:
+    <<: *rabbit
+    container_name: rabbit2
+    hostname: rabbit2
+    environment:
+      <<: *rabbit-env
+      RABBITMQ_NODENAME: rabbit@rabbit2
+    ports: ["5673:5672", "15673:15672"]
+    depends_on: [rabbit1]
+
+  rabbit3:
+    <<: *rabbit
+    container_name: rabbit3
+    hostname: rabbit3
+    environment:
+      <<: *rabbit-env
+      RABBITMQ_NODENAME: rabbit@rabbit3
+    ports: ["5674:5672", "15674:15672"]
+    depends_on: [rabbit1]
+
+networks:
+  rabbitnet:

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+datos/aterrizaje/*.jsonl
+datos/parquet/
+spark-warehouse/
