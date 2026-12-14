@@ -14,7 +14,7 @@ from pathlib import Path
 from pika.exceptions import AMQPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from comun import NODOS_CLUSTER, conectar  # noqa: E402
+from comun import NODOS_CLUSTER, conectar as conectar_nodo  # noqa: E402  (alias: la función local se llama igual)
 
 COLA = "pedidos.quorum"
 ARGS_COLA = {"x-queue-type": "quorum", "x-quorum-initial-group-size": 3}
@@ -24,7 +24,7 @@ def conectar():
     while True:
         for host, port in NODOS_CLUSTER:
             try:
-                conn = conectar(host, port)
+                conn = conectar_nodo(host, port)
                 ch = conn.channel()
                 ch.queue_declare(COLA, durable=True, arguments=ARGS_COLA)
                 ch.basic_qos(prefetch_count=20)

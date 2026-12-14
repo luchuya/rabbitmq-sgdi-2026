@@ -1,0 +1,30 @@
+DIRECT - la clave debe coincidir exactamente
+  [tr.direct ] key=pago.ok                  pago #1 correcto
+  [tr.direct ] key=pago.error               pago #2 rechazado por el banco
+  [tr.direct ] key=pago.otro                clave que nadie escucha  -> SIN RUTA (el mensaje se devuelve al productor)
+
+FANOUT - uno entra, todos reciben copia
+  [tr.fanout ] key=-                        entradas agotadas para el concierto de rock
+
+TOPIC - patrones sobre la routing key
+  [tr.topic  ] key=pedido.rock.madrid       pedido de rock en Madrid
+  [tr.topic  ] key=pedido.jazz.madrid       pedido de jazz en Madrid
+  [tr.topic  ] key=pedido.rock.sevilla      pedido de rock en Sevilla
+  [tr.topic  ] key=pedido.pop.barcelona     pedido de pop en Barcelona
+
+HEADERS - enrutado por atributos
+  [tr.headers] key=-                        cliente VIP de España
+  [tr.headers] key=-                        compra desde la app
+  [tr.headers] key=-                        VIP de Perú (solo cumple 'tipo')  -> SIN RUTA (el mensaje se devuelve al productor)
+
+Contenido de cada cola tras publicar:
+  q.pagos      (1) ['pago #1 correcto']
+  q.errores    (1) ['pago #2 rechazado por el banco']
+  q.email      (1) ['entradas agotadas para el concierto de rock']
+  q.push       (1) ['entradas agotadas para el concierto de rock']
+  q.analytics  (1) ['entradas agotadas para el concierto de rock']
+  q.madrid     (2) ['pedido de rock en Madrid', 'pedido de jazz en Madrid']
+  q.todos      (4) ['pedido de rock en Madrid', 'pedido de jazz en Madrid', 'pedido de rock en Sevilla', 'pedido de pop en Barcelona']
+  q.rock       (2) ['pedido de rock en Madrid', 'pedido de rock en Sevilla']
+  q.vip        (1) ['cliente VIP de España']
+  q.app        (1) ['compra desde la app']

@@ -1,0 +1,8 @@
+Escuchando tr.alertas con patrón '#' (Ctrl+C para salir)
+[alerta.fraude] {"ip": "203.0.113.77", "compras_en_ventana": 20, "ventana_s": 60.0}
+[resena.positiva] {"concierto": "rock", "puntos": 2, "texto": "El concierto fue incre\u00edble, el sonido perfecto y volver\u00eda ma\u00f1ana"}
+[resena.negativa] {"concierto": "rock", "puntos": -3, "texto": "P\u00e9simo, hab\u00eda colas enormes y la entrada era car\u00edsima, una estafa"}
+[resena.negativa] {"concierto": "jazz", "puntos": -3, "texto": "No estuvo bueno, el local sucio y el sonido fatal"}
+[resena.positiva] {"concierto": "jazz", "puntos": 3, "texto": "Noche espectacular, lo mejor que he visto, muy recomendable"}
+[resena.negativa] {"concierto": "pop", "puntos": -2, "texto": "Decepcionante: concierto cancelado a \u00faltima hora"}
+[resena.positiva] {"concierto": "indie", "puntos": 3, "texto": "Genial, brutal el directo, inolvidable"}

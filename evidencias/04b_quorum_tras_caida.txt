@@ -1,0 +1,4 @@
+Status of queue pedidos.quorum on node rabbit@rabbit3 ...
+x rabbit@rabbit1 x noconnection x            x                x              x              x              x                x      x                 x
+x rabbit@rabbit2 x follower     x voter      x 392            x 392          x 392          x 392          x -1             x 2    x 9               x
+x rabbit@rabbit3 x leader       x voter      x 393            x 392          x 392          x 392          x -1             x 2    x 9               x

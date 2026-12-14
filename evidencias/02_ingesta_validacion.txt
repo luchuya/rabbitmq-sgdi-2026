@@ -1,0 +1,28 @@
+### productor_web.py
+Enviados 303 mensajes (46 corruptos, 3 duplicados exactos).
+
+### estado_colas.py (antes de validar)
+pedidos.raw        303 mensajes
+pedidos.clean        0 mensajes
+pedidos.dlq          0 mensajes
+
+### validador.py
+Resumen: {'rechazados': 46, 'limpios': 254, 'duplicados': 3}
+Motivos de rechazo: {'JSON roto': 7, 'faltan campos': 5, 'precio no positivo': 12, 'fecha no reconocida': 7, 'entradas/precio no numéricos': 15}
+
+### estado_colas.py --dlq 5
+pedidos.raw          0 mensajes
+pedidos.clean      254 mensajes
+pedidos.dlq         46 mensajes
+
+Primeros 5 mensajes de la DLQ (se devuelven a la cola, no se consumen):
+- motivo=rejected cola_origen=pedidos.raw
+  cuerpo=b'{"order_id": "TR-000001", "cliente": "cliente913@correo.test", "concierto": "rock", "ciudad": "Lima", "entrada'
+- motivo=rejected cola_origen=pedidos.raw
+  cuerpo=b'{"order_id": "TR-000002", "cliente": "cliente4468@correo.test", "concierto": "rock", "ciudad": "Bilbao", "entr'
+- motivo=rejected cola_origen=pedidos.raw
+  cuerpo=b'{"order_id": "TR-000019", "cliente": "cliente4345@correo.test", "concierto": "rock", "ciudad": "Bilbao", "entr'
+- motivo=rejected cola_origen=pedidos.raw
+  cuerpo=b'{"order_id": "TR-000023", "cliente": "cliente3589@correo.test", "concierto": "reggaeton", "ciudad": "Valencia"'
+- motivo=rejected cola_origen=pedidos.raw
+  cuerpo=b'{"order_id": "TR-000027", "cliente": "cliente3532@correo.test", "concierto": "pop", "ciudad": "Valencia", "ent'
