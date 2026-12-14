@@ -2,7 +2,7 @@
 
 ## Opción A: usar el video ya generado
 
-`video_instructivo.mp4` dura 2:36, no tiene audio y usa las salidas reales de las pruebas. Puedes ponerle voz con **Clipchamp** (viene con Windows): importa el video, pulsa *Grabar → Audio* y lee el guion de abajo mientras se reproduce.
+`video_instructivo.mp4` dura 2:35, no tiene audio y usa las salidas reales de las pruebas. Puedes ponerle voz con **Clipchamp** (viene con Windows): importa el video, pulsa *Grabar → Audio* y lee el guion de abajo mientras se reproduce.
 
 ## Opción B: grabar la demo en vivo (recomendado para la defensa)
 
@@ -13,10 +13,7 @@
    ```
 2. Abre en el navegador http://localhost:15672 (usuario `sgdi`, contraseña `sgdi123`).
 3. Empieza a grabar: **Win+Alt+R** (Xbox Game Bar) u **OBS Studio** si quieres grabar varias ventanas.
-4. Lanza el guion por pasos. Se para entre demo y demo para que puedas explicar cada una:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\presentacion_demo\ejecutar_demos.ps1
-   ```
+4. Lanza las demos en el orden del guion de abajo, con los comandos de la tabla «Demostraciones» del `README.md`. La demo 04 va al final porque necesita el clúster de 3 nodos.
 
 Consejo: pon la terminal con letra grande (Ctrl + rueda del ratón) y el fondo oscuro.
 
@@ -36,5 +33,4 @@ Consejo: pon la terminal con letra grande (Ctrl + rueda del ratón) y el fondo o
 
 ## Archivos de esta carpeta
 
-- `ejecutar_demos.ps1`: ejecuta las demos paso a paso para grabarlas.
 - `video_instructivo.mp4`: video con las salidas reales de las demos.
