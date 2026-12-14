@@ -1,87 +1,62 @@
-# RabbitMQ · Trabajo final de Sistemas de Gestión de Datos y de la Información
+# RabbitMQ: trabajo final de Sistemas de Gestión de Datos y de la Información
 
-Máster en Ingeniería Informática 2026–2027. Material del trabajo sobre **RabbitMQ** (tema de Big Data).
-Todo gira alrededor de un caso inventado, **TicketRush**: una web de venta de entradas que sufre un pico de tráfico.
+Máster en Ingeniería Informática, UCM, curso 2026/27.
 
-- **Slides:** `presentacion/RabbitMQ_SGDI.pdf` (y `.pptx` editable). Las notas del orador están dentro del PPTX.
-- **Guion y escaleta de 20 min:** `documentos/guion.md`
-- **Ideas para reels y carruseles:** `documentos/ideas.md`
-- **Fuentes:** `documentos/fuentes.md`
+Autores: Luis Fernando Uchuya Contreras, Maryam Delfani Hidalgo y Gustavo Patricio Pérez Chávez.
 
-## Requisitos del enunciado y dónde se cubren
+Este repositorio reúne el material complementario de la presentación sobre RabbitMQ: las demostraciones y las fuentes consultadas. Todas las demos usan el mismo caso inventado, **TicketRush**, una web de venta de entradas que recibe un pico de tráfico.
 
-| Requisito | Dónde |
-|---|---|
-| 1. Fuentes de calidad indicadas en las transparencias | Pie de cada slide + slide 20 + `documentos/fuentes.md` |
-| 2. Puntos más importantes y resumen | Slides 4 a 18, una o dos por tema del curso |
-| 3. Ejemplos o casos de estudio | Caso TicketRush y 6 demos en `demostraciones/` |
-| 4. Un único PDF con enlace a repositorio público | `presentacion/RabbitMQ_SGDI.pdf`; el enlace está en las slides 1 y 19 |
-| 5. Presentación de 20 min máximo + preguntas | `documentos/guion.md` (19:50 cronometrados) |
+## Contenido
 
-## Demos
+- `presentacion/`: diapositivas en PDF y PPTX.
+- `demostraciones/`: seis demos en Python, una por cada bloque de la presentación.
+- `documentos/fuentes.md`: documentación y bibliografía consultadas.
+- `docker-compose.yml`: RabbitMQ de un nodo y MongoDB.
+- `docker-compose.cluster.yml`: clúster de tres nodos para la demo 04.
+- `pruebas/`: pruebas unitarias de la lógica que no necesita RabbitMQ.
 
-Requisitos: Docker (con Compose), Python 3.10+ y `pip install -r requirements.txt` (la demo 05 también necesita Java 17+).
+## Preparación
+
+Hace falta Docker con Compose, Python 3.10 o superior y, para la demo 05, Java 17 o superior.
 
 ```powershell
-docker compose up -d                      # RabbitMQ + MongoDB   ->  http://localhost:15672  (sgdi / sgdi123)
-python -m venv .venv ; .\.venv\Scripts\Activate.ps1
+docker compose up -d
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-| Demo | Tema del curso | Comandos |
-|---|---|---|
-| 01 · Los 4 exchanges | Fundamentos | `python demostraciones/01_intercambios/demo_intercambios.py` |
-| 02 · Ingesta y Dead Letter Queue | 2 | `python demostraciones/02_ingesta_validacion/productor_web.py` → `validador.py` → `estado_colas.py --dlq 5` |
-| 03 · Tipos de cola y NoSQL | 3 | `python demostraciones/03_persistencia/tipos_de_cola.py` · `consumidor_mongo.py` (tras la demo 02) |
-| 04 · Clúster y quorum queues | 4 | Ver más abajo (usa su propio `docker-compose.cluster.yml`) |
-| 05 · Spark | 4 | `python demostraciones/05_spark/vaciar_a_jsonl.py` → `analitica_spark.py` (o `--batch`) |
-| 06 · Minería en tiempo real | 5 | `ver_alertas.py` en una terminal; en otra `productor_eventos.py` → `detector_fraude.py` → `analizador_resenas.py`; RPC: `servidor_rpc.py` + `cliente_rpc.py` |
+El panel de gestión queda en http://localhost:15672 (usuario `sgdi`, contraseña `sgdi123`).
 
-### Demo 04 (clúster de 3 nodos)
+## Demostraciones
+
+| Demo | Qué muestra | Cómo se lanza |
+|---|---|---|
+| 01 | Los cuatro tipos de exchange | `python demostraciones/01_intercambios/demo_intercambios.py` |
+| 02 | Ingesta, validación y Dead Letter Queue | `productor_web.py`, luego `validador.py` y `estado_colas.py --dlq 5`, en `demostraciones/02_ingesta_validacion/` |
+| 03 | Tipos de cola y volcado a MongoDB | `tipos_de_cola.py` y `consumidor_mongo.py`, en `demostraciones/03_persistencia/` |
+| 04 | Clúster y quorum queues | Ver más abajo |
+| 05 | RabbitMQ con Spark | `vaciar_a_jsonl.py` y después `analitica_spark.py` (o con `--batch`), en `demostraciones/05_spark/` |
+| 06 | Fraude, sentimiento y RPC | En `demostraciones/06_mineria/`: `ver_alertas.py` en una terminal y `productor_eventos.py`, `detector_fraude.py` y `analizador_resenas.py` en otras. RPC con `servidor_rpc.py` y `cliente_rpc.py` |
+
+### Demo 04: clúster de tres nodos
 
 ```powershell
-docker compose down                       # libera el puerto 5672
+docker compose down
 docker compose -f docker-compose.cluster.yml up -d
-docker exec rabbit1 rabbitmq-diagnostics cluster_status     # deben verse los 3 nodos
+docker exec rabbit1 rabbitmq-diagnostics cluster_status
 
-python demostraciones/04_cluster_quorum/publicador_cluster.py        # terminal 1
-python demostraciones/04_cluster_quorum/consumidor_cluster.py        # terminal 2 (al final informa de huecos y duplicados)
+python demostraciones/04_cluster_quorum/publicador_cluster.py
+python demostraciones/04_cluster_quorum/consumidor_cluster.py
 
-docker exec rabbit1 rabbitmq-queues quorum_status pedidos.quorum   # ver el líder
-docker stop rabbit2                                          # tumbar un nodo mientras corre el publicador
+docker exec rabbit1 rabbitmq-queues quorum_status pedidos.quorum
+docker stop rabbit2
 ```
 
-### Tests de la lógica pura (no necesitan RabbitMQ)
+El publicador y el consumidor se ejecutan en dos terminales distintas. El último comando se lanza mientras el publicador sigue enviando mensajes.
+
+## Pruebas
 
 ```powershell
 python -m unittest discover -s pruebas -v
-```
-
-## Estado de verificación
-
-- **Ejecutados y pasando:** los 11 tests unitarios (validación de pedidos, deduplicación, detector de ráfagas, sentimiento, modelo de juguete).
-- **Revisados solo con comprobación de sintaxis:** los scripts que hablan con RabbitMQ, MongoDB y Spark. No se han podido ejecutar contra un broker real al preparar el material. **Probad cada demo una vez y grabad un vídeo de respaldo en `videos/`.**
-- Los cuadros que muestran resultados esperados (por ejemplo «0 huecos» en la demo 04) son lo que *debería* verse. Sustituidlos por vuestras capturas reales si queréis.
-
-## Regenerar la presentación
-
-```powershell
-python herramientas/generar_presentacion.py --repo-url https://github.com/luchuya/rabbitmq-sgdi-2026 --autores "Nombre 1, Nombre 2, Nombre 3"
-```
-
-Después exportad a PDF (PowerPoint: *Archivo → Exportar*). Si instaláis `segno` (`pip install segno`) las slides 1 y 19 incluyen un QR del repositorio.
-
-## Estructura
-
-```
-├── docker-compose.yml            # 1 nodo RabbitMQ + MongoDB
-├── docker-compose.cluster.yml    # 3 nodos para la demo 04
-├── requirements.txt
-├── demostraciones/            # 01_intercambios ... 06_mineria (+ common.py)
-├── pruebas/           # tests unitarios de la lógica pura
-├── presentacion/          # PDF y PPTX
-├── herramientas/generar_presentacion.py
-├── documentos/            # guion.md, ideas.md, fuentes.md
-├── datos/aterrizaje/     # zona de aterrizaje de la demo 05
-└── videos/           # vuestras grabaciones de respaldo
 ```
