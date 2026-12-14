@@ -253,8 +253,10 @@ def construir(d):
     tx(s, 0.6, 1.35, 7.6, 1.0, "RabbitMQ", size=58, color=WHITE, bold=True, font=TITULO)
     tx(s, 0.6, 2.45, 7.6, 1.1, "Mensajería fiable para mover datos entre sistemas", size=24,
        color="F6E3E7", italic=True, font=TITULO)
-    tx(s, 0.6, 4.55, 7.6, 0.4, "Integrantes: " + d.autores, size=14, color=WHITE, bold=True)
-    tx(s, 0.6, 4.95, 7.6, 0.9, ["Máster en Ingeniería Informática · Curso 2026/27",
+    nombres = [n.strip(" []") for n in d.autores.replace(" · ", ",").split(",") if n.strip(" []")]
+    tx(s, 0.6, 3.75, 7.6, 0.3, "INTEGRANTES", size=10.5, color="F2C6CF", bold=True)
+    tx(s, 0.6, 4.05, 7.6, 1.0, nombres, size=14, color=WHITE, bold=True, space_after=2)
+    tx(s, 0.6, 5.2, 7.6, 0.8, ["Máster en Ingeniería Informática · Curso 2026/27",
                                "Facultad de Informática · Universidad Complutense de Madrid"],
        size=12, color="F6E3E7", space_after=2)
     tx(s, 0.6, 6.05, 7.6, 0.3, "Código y material completo", size=10.5, color="F2C6CF", bold=True)
@@ -760,7 +762,7 @@ def escribir_guion(d, ruta):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo-url", default="https://github.com/luchuya/rabbitmq-sgdi-2026")
-    ap.add_argument("--autores", default="[Nombre 1, Nombre 2, Nombre 3]")
+    ap.add_argument("--autores", default="Luis Fernando Uchuya Contreras · Maryam Delfani Hidalgo · Gustavo Patricio Pérez Chávez")
     ap.add_argument("--salida", default=str(RAIZ / "presentacion" / "RabbitMQ_SGDI.pptx"))
     args = ap.parse_args()
 
