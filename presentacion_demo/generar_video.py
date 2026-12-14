@@ -163,13 +163,14 @@ terminal("Demo 06 · Suscriptor de alertas (topic)", "ver_alertas.py", leer("06_
 terminal("Demo 06 · RPC", "servidor_rpc.py  +  cliente_rpc.py", leer("06_rpc.txt"),
          "✔ Alta demanda: 56 % · Baja demanda: 0,14 %")
 
-tarjeta("Resultado de la validación", [
-    "✔ 11/11 pruebas unitarias",
-    "✔ Demos 01, 02, 03, 05 y 06 funcionan",
-    "✔ Demo 04: sin pérdidas al tumbar un nodo (y al tumbar el líder)",
-    "Corregido: compatibilidad con RabbitMQ 4.x y error en la demo 04",
-    "Repositorio: github.com/luchuya/rabbitmq-sgdi-2026",
-], 8, "CONCLUSIÓN")
+tarjeta("Conclusiones", [
+    "1. RabbitMQ mueve los datos; MongoDB los guarda y Spark los analiza.",
+    "2. Bien configurado, no pierde mensajes: lo vimos al apagar un nodo.",
+    "3. Las 11 pruebas y las 6 demos se ejecutan correctamente.",
+    "",
+    "Código y pasos para repetirlo:",
+    "github.com/luchuya/rabbitmq-sgdi-2026",
+], 8)
 
 writer.close()
 print("video:", SALIDA)
