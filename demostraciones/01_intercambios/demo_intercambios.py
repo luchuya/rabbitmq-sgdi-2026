@@ -25,7 +25,7 @@ def preparar(ch):
         ch.exchange_delete(ex)
     for q in COLAS:
         ch.queue_delete(q)
-        ch.queue_declare(q, durable=False)
+        ch.queue_declare(q, durable=True)  # RabbitMQ 4.x ya no permite colas transitorias no exclusivas
 
     # DIRECT: coincidencia exacta de la routing key
     ch.exchange_declare("tr.direct", "direct")

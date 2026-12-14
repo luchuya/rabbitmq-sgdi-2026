@@ -19,7 +19,7 @@ from logica import prob_agotado  # noqa: E402
 def main():
     conn = conectar()
     ch = conn.channel()
-    ch.queue_declare("rpc.prediccion")
+    ch.queue_declare("rpc.prediccion", durable=True)  # RabbitMQ 4.x: sin colas transitorias no exclusivas
     ch.basic_qos(prefetch_count=1)
 
     def atender(canal, metodo, props, cuerpo):
