@@ -1,0 +1,10 @@
+Status of queue pedidos.quorum on node rabbit@rabbit1 ...
+
+x Node Name      x Raft State x Membership x Last Log Index x Last Written x Last Applied x Commit Index x Snapshot Index x Term x Machine Version x
+
+x rabbit@rabbit1 x leader     x voter      x 53             x 53           x 53           x 53           x -1             x 1    x 9               x
+
+x rabbit@rabbit2 x follower   x voter      x 53             x 53           x 53           x 53           x -1             x 1    x 9               x
+
+x rabbit@rabbit3 x follower   x voter      x 53             x 53           x 53           x 53           x -1             x 1    x 9               x
+

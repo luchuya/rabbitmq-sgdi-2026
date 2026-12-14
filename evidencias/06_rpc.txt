@@ -1,0 +1,3 @@
+### cliente_rpc.py
+Respuesta: {'prob_agotado': 0.5622}
+Respuesta: {'prob_agotado': 0.0014}

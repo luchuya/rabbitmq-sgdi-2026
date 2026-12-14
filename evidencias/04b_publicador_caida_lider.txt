@@ -1,0 +1,19 @@
+  [conectado al nodo con puerto 5672]
+publicado y confirmado: 10
+publicado y confirmado: 20
+publicado y confirmado: 30
+publicado y confirmado: 40
+  ! fallo en seq=48 (ConnectionClosedByBroker); reconectando
+  [conectado al nodo con puerto 5673]
+publicado y confirmado: 50
+publicado y confirmado: 60
+publicado y confirmado: 70
+publicado y confirmado: 80
+publicado y confirmado: 90
+publicado y confirmado: 100
+publicado y confirmado: 110
+publicado y confirmado: 120
+publicado y confirmado: 130
+publicado y confirmado: 140
+publicado y confirmado: 150
+Terminado: 150 mensajes confirmados, 1 reconexiones.
