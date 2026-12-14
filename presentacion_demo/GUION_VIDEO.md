@@ -36,7 +36,5 @@ Consejo: pon la terminal con letra grande (Ctrl + rueda del ratón) y el fondo o
 
 ## Archivos de esta carpeta
 
-- `VALIDACION.md`: qué se comprobó, qué fallaba y qué se corrigió.
 - `ejecutar_demos.ps1`: ejecuta las demos paso a paso para grabarlas.
-- `video_instructivo.mp4`: video generado con las salidas reales.
-- `generar_video.py`: regenera el video a partir de `../evidencias/` (necesita `pip install imageio imageio-ffmpeg pillow numpy` y las fuentes DejaVu).
+- `video_instructivo.mp4`: video con las salidas reales de las demos.

@@ -14,6 +14,7 @@ Este repositorio reúne el material complementario de la presentación sobre Rab
 - `docker-compose.yml`: RabbitMQ de un nodo y MongoDB.
 - `docker-compose.cluster.yml`: clúster de tres nodos para la demo 04.
 - `pruebas/`: pruebas unitarias de la lógica que no necesita RabbitMQ.
+- `presentacion_demo/`: video instructivo, guion de narración y script para grabar las demos.
 
 ## Preparación
 

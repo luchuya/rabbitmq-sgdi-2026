@@ -1,5 +1,0 @@
-  [consumiendo desde el nodo con puerto 5672]
-
-Recibidos: 150 | únicos: 150 | duplicados: 0
-Huecos (perdidos): 0 []
-RESULTADO: SIN PÉRDIDAS
